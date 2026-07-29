@@ -42,7 +42,7 @@ echo ${variable_list[@]}
 printf "%s\n" "${variable_list[@]}" | parallel -j 64 nice $PYTHON_EXE process_2D_from_dkrz_or_cds_daily_files.py -c configs/Config_era5_1day_sf_dkrz.yaml -v $var {}
 
 
-# update daily 2D variable tcc=clt at surface (available at DKRZ but v3 needs to be updated insterad v2, v2 contains not cmip standard unit fraction
+# update daily 2D variable tcc=clt at surface (available at DKRZ but v3 needs to be updated instead v2, v2 contains not cmip standard unit fraction
 var="tcc"
 nice $PYTHON_EXE process_2D_from_dkrz_or_cds_daily_files.py -c configs/Config_era5_1day_sf_clt_dkrz.yaml -v $var
 
