@@ -39,7 +39,7 @@ variable_list=("tp" "strd" "ssrd" "str" "sst" "msl" "u10" "v10" "2t" "2d" "sp")
 #done
 # Run in parallel
 echo ${variable_list[@]}
-printf "%s\n" "${variable_list[@]}" | parallel -j 64 nice $PYTHON_EXE process_2D_from_dkrz_or_cds_daily_files.py -c configs/Config_era5_1day_sf_dkrz.yaml -v $var {}
+printf "%s\n" "${variable_list[@]}" | parallel -j 64 nice $PYTHON_EXE process_2D_from_dkrz_or_cds_daily_files.py -c configs/Config_era5_1day_sf_dkrz.yaml -v {}
 
 
 # update daily 2D variable tcc=clt at surface (available at DKRZ but v3 needs to be updated instead v2, v2 contains not cmip standard unit fraction
@@ -69,7 +69,7 @@ variable_list=("q" "r" "t" "u" "v")
 #done
 # Run in parallel
 echo ${variable_list[@]}
-printf "%s\n" "${variable_list[@]}" | parallel -j 64 nice $PYTHON_EXE process_3D_from_dkrz_daily_files.py -c configs/Config_era5_1day_pl_dkrz.yaml -v $var {}
+printf "%s\n" "${variable_list[@]}" | parallel -j 5 nice $PYTHON_EXE process_3D_from_dkrz_daily_files.py -c configs/Config_era5_1day_pl_dkrz.yaml -v {}
 
 # update z from hourly files at dkrz
 var="z"
