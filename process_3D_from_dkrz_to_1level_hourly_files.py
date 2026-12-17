@@ -30,7 +30,8 @@ from functions.file_util import read_era5_info
 from functions.read_config import read_yaml_config
 from functions.general_functions import convert_month_list, download_data_dkrz, convert_netcdf_add_era5_info, calc_mon_mean
 
-cdo = Cdo()
+cdo_path = os.path.join(os.path.dirname(sys.executable), "cdo")
+cdo = Cdo(cdo=cdo_path)
 
 # -------------------------------------------------
 # Define logfile and logger

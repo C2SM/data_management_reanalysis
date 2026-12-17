@@ -30,7 +30,8 @@ from functions.read_config import read_yaml_config
 from functions.general_functions import *
 from functions.file_util import read_cerra_info
 
-cdo = Cdo()
+cdo_path = os.path.join(os.path.dirname(sys.executable), "cdo")
+cdo = Cdo(cdo=cdo_path)
 
 # -------------------------------------------------
 # Create a simple logger

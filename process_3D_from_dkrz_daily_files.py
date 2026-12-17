@@ -18,9 +18,8 @@ from functions.file_util import parse_args, read_era5_info
 from functions.read_config import read_yaml_config
 from functions.general_functions import *
 
-cdo = Cdo()
-
-
+cdo_path = os.path.join(os.path.dirname(sys.executable), "cdo")
+cdo = Cdo(cdo=cdo_path)
 
 def convert_cc(cc_outfile, workdir, era5_info, year, month):
     try:

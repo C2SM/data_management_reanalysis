@@ -19,7 +19,7 @@ logfile="update_era5_$date.log"
 mkdir -p logfiles
 {
 # Use the full path to the environment so it doesn't depend on conda env name resolution
-source activate /usr/local/Miniconda3-envs/envs/2025/envs/iacpy3_2025/bin/python
+source activate /usr/local/Miniconda3-envs/envs/2025/envs/iacpy3_2025
 
 echo "Logfile: logfiles/${logfile}"
 
