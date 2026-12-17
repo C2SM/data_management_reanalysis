@@ -10,7 +10,8 @@ from cdo import Cdo
 from pathlib import Path
 from functions.file_util import read_cmip_info
 
-cdo = Cdo(debug=True)
+cdo_path = os.path.join(os.path.dirname(sys.executable), "cdo")
+cdo = Cdo(cdo=cdo_path)
 
 logger = logging.getLogger(__name__)
 

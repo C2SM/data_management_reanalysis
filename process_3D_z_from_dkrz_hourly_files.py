@@ -19,8 +19,8 @@ from functions.file_util import parse_args, read_era5_info
 from functions.read_config import read_yaml_config
 from functions.general_functions import *
 
-cdo = Cdo()
-
+cdo_path = os.path.join(os.path.dirname(sys.executable), "cdo")
+cdo = Cdo(cdo=cdo_path)
 
 # -------------------------------------------------
 # Define logfile and logger
@@ -105,6 +105,9 @@ def convert_z(tmp_outfile, workdir, era5_info, year, month, day_str):
 
 
 def main():
+    logger.info("Starting main function.")
+    logger.info(f"CDO version: {cdo.version()}")
+
     # -------------------------------------------------
     # Parse command line input
     # -------------------------------------------------
