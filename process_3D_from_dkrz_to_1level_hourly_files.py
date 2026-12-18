@@ -33,6 +33,8 @@ from functions.general_functions import convert_month_list, download_data_dkrz, 
 cdo_path = os.path.join(os.path.dirname(sys.executable), "cdo")
 cdo = Cdo(cdo=cdo_path)
 
+ncks_path = os.path.join(os.path.dirname(sys.executable), "ncks")
+
 # -------------------------------------------------
 # Define logfile and logger
 # -------------------------------------------------
@@ -72,7 +74,7 @@ def convert_era5_to_cds(tmp_outfile_in, store, proc_archive, era5_info, dataname
 
     try:
         cmd = [
-            "ncks",
+            ncks_path,
             "-O", "-4", "-D", "4",
             "--cnk_plc=g3d",
             f"--cnk_dmn=time,{time_chk}",

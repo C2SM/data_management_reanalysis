@@ -19,8 +19,18 @@ from functions.file_util import parse_args, read_era5_info
 from functions.read_config import read_yaml_config
 from functions.general_functions import *
 
-cdo_path = os.path.join(os.path.dirname(sys.executable), "cdo")
+BIN_DIR = os.path.dirname(sys.executable)
+
+def nco_bin(name: str) -> str:
+    path = os.path.join(BIN_DIR, name)
+    if not os.path.isfile(path):
+        raise FileNotFoundError(f"Expected NCO binary not found in env: {path}")
+    return path
+
+cdo_path = os.path.join(BIN_DIR, "cdo")
 cdo = Cdo(cdo=cdo_path)
+
+ncatted_path = nco_bin("ncatted")
 
 # -------------------------------------------------
 # Define logfile and logger
@@ -70,7 +80,7 @@ def convert_z(tmp_outfile, workdir, era5_info, year, month, day_str):
         )
     try:
         cmd = [
-            "ncatted",
+            ncatted_path,
             "-a",
             f'units,{era5_info['short_name']},m,c,"{era5_info['cmip_unit']}"',
             f"{tmp2_outfile}",

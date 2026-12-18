@@ -30,7 +30,15 @@ from functions.read_config import read_yaml_config
 from functions.general_functions import *
 from functions.file_util import read_cerra_info
 
-cdo_path = os.path.join(os.path.dirname(sys.executable), "cdo")
+BIN_DIR = os.path.dirname(sys.executable)
+
+def nco_bin(name: str) -> str:
+    path = os.path.join(BIN_DIR, name)
+    if not os.path.isfile(path):
+        raise FileNotFoundError(f"Expected NCO binary not found in env: {path}")
+    return path
+
+cdo_path = os.path.join(BIN_DI, "cdo")
 cdo = Cdo(cdo=cdo_path)
 
 # -------------------------------------------------
@@ -242,7 +250,7 @@ def convert_cerra_to_cmip(tmp_outfile, proc_archive, cerra_info, dataname, year,
 
     try:
         cmd = [
-            "ncks",
+            nco_bin("ncks"),
             "-O", "-4", "-D", "4",
             "--cnk_plc=g3d",
             f"--cnk_dmn=time,{time_chk}",
@@ -261,7 +269,7 @@ def convert_cerra_to_cmip(tmp_outfile, proc_archive, cerra_info, dataname, year,
         # for 2m temperature squeeze height dimension
         try:
             cmd = [
-                "ncwa",
+                nco_bin("ncwa"),
                 "-O","-a","height",
                 f"{tmpfile}_chunked.nc",
                 f"{tmpfile}_squeezed.nc"
@@ -285,7 +293,7 @@ def convert_cerra_to_cmip(tmp_outfile, proc_archive, cerra_info, dataname, year,
 
     try:
         cmd = [
-            "ncrename",
+            nco_bin("ncrename"),
             "-O","-v",
             f"{oldname},{newname}",
             f"{tmpfile}_squeezed.nc",
@@ -300,7 +308,7 @@ def convert_cerra_to_cmip(tmp_outfile, proc_archive, cerra_info, dataname, year,
             print(f"Try with using t2m instead 2t.")
             try:
                 cmd = [
-                    "ncrename",
+                    nco_bin("ncrename"),
                     "-O",
                     "-v",
                     f't2m,{newname}',

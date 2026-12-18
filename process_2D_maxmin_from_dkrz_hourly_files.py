@@ -20,12 +20,18 @@ import argparse
 import os
 import subprocess
 from datetime import datetime
+from cdo import Cdo
 
 import xarray as xr
 
 from functions.file_util import read_era5_info
 from functions.read_config import read_yaml_config
 from functions.general_functions import *
+
+BIN_DIR = os.path.dirname(sys.executable)
+
+cdo_path = os.path.join(BIN_DIR, "cdo")
+cdo = Cdo(cdo=cdo_path)
 
 # -------------------------------------------------
 # Define logfile and logger
@@ -65,6 +71,7 @@ def calc_minmax(infile, minmax_file, dayagg, year, month, day_str):
         logger.error(f"Command failed with return code {e.returncode}")
         logger.error(f"Standard output:\n{e.stdout}")
         logger.error(f"Standard error:\n{e.stderr}")
+        sys.exit(1)
 
     if not os.path.isfile(
         f"{minmax_file}{day_str}.nc"

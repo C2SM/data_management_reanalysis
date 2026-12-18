@@ -21,6 +21,8 @@ from functions.general_functions import *
 cdo_path = os.path.join(os.path.dirname(sys.executable), "cdo")
 cdo = Cdo(cdo=cdo_path)
 
+ncatted_path = os.path.join(os.path.dirname(sys.executable), "ncatted")
+
 def convert_cc(cc_outfile, workdir, era5_info, year, month):
     try:
         cdo.mulc(100, input=cc_outfile, output=f"{workdir}/{era5_info['short_name']}_era5_{year}{month}_mulc.nc", options="-b F64")
@@ -41,7 +43,7 @@ def convert_cc(cc_outfile, workdir, era5_info, year, month):
 
     try:
         cmd = [
-            "ncatted",
+            ncatted_path,
             "-a", f'units,{era5_info["short_name"]},m,c,"{era5_info["cmip_unit"]}"',
             f"{workdir}/{era5_info['short_name']}_era5_{year}{month}_mulc.nc",
             f"{cc_outfile}"
@@ -59,7 +61,7 @@ def convert_q(q_outfile, workdir, era5_info, year, month):
 
     try:
         cmd = [
-            "ncatted",
+            ncatted_path,
             "-a", f'units,{era5_info["short_name"]},m,c,"{era5_info["cmip_unit"]}"',
             f"{q_outfile}"
         ]

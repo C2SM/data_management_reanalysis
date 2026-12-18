@@ -10,7 +10,15 @@ from cdo import Cdo
 from pathlib import Path
 from functions.file_util import read_cmip_info
 
-cdo_path = os.path.join(os.path.dirname(sys.executable), "cdo")
+BIN_DIR = os.path.dirname(sys.executable)
+
+def nco_bin(name: str) -> str:
+    path = os.path.join(BIN_DIR, name)
+    if not os.path.isfile(path):
+        raise FileNotFoundError(f"Expected NCO binary not found in env: {path}")
+    return path
+
+cdo_path = os.path.join(BIN_DIR, "cdo")
 cdo = Cdo(cdo=cdo_path)
 
 logger = logging.getLogger(__name__)
@@ -200,7 +208,7 @@ def convert_netcdf_add_era5_info(grib_file, workdir, era5_info, dataname, year, 
     # rename latitude and longitude dimensions and variables
     try:
         cmd = [
-            "ncrename",
+            nco_bin("ncrename"),
             "-O",
             "-d",
             "latitude,lat",
@@ -338,7 +346,7 @@ def convert_tcc(tcc_outfile, workdir, data_info, dataname, year, month):
         # set units attribute to cmip unit
         try:
             cmd = [
-                "ncatted",
+                nco_bin("ncatted"),
                 "-a",
                 f"units,{data_info["short_name"]},m,c,{data_info["cmip_unit"]}",
                 f"{tmpfile_mulc}",
@@ -393,7 +401,7 @@ def convert_tp(tp_outfile, workdir, data_info, dataname, year, month):
         # set units attribute to cmip unit
         try:
             cmd = [
-                "ncatted",
+                nco_bin("ncatted"),
                 "-a",
                 f"units,{data_info['short_name']},m,c,{data_info['cmip_unit']}",
                 f"{tmpfile_divc}",
@@ -406,7 +414,7 @@ def convert_tp(tp_outfile, workdir, data_info, dataname, year, month):
         # set long_name attribute to precipitation_flux
         try:
             cmd = [
-                "ncatted",
+                nco_bin("ncatted"),
                 "-O",
                 "-a",
                 f"long_name,{data_info['short_name']},o,c,precipitation_flux",
@@ -460,7 +468,7 @@ def convert_radiation(rad_outfile, workdir, data_info, dataname, year, month):
         # set units attribute to cmip unit
         try:
             cmd = [
-                "ncatted",
+                nco_bin("ncatted"),
                 "-a",
                 f"units,{data_info['short_name']},m,c,{data_info['cmip_unit']}",
                 f"{tmpfile_divc}",
@@ -547,7 +555,7 @@ def convert_era5_to_cmip(tmp_outfile, outfile, store, era5_info, time_chk, lon_c
 
         try:
             cmd = [
-                "ncks",
+                nco_bin("ncks"),
                 "-O", "-4", "-D", "4",
                 "--cnk_plc=g3d",
                 f"--cnk_dmn=time,{time_chk}",
@@ -565,7 +573,7 @@ def convert_era5_to_cmip(tmp_outfile, outfile, store, era5_info, time_chk, lon_c
 
         try:
             cmd = [
-                "ncks",
+                nco_bin("ncks"),
                 "-O", "-4", "-D", "4",
                 "--cnk_plc=g3d",
                 f"--cnk_dmn=time,{time_chk}",
@@ -581,7 +589,7 @@ def convert_era5_to_cmip(tmp_outfile, outfile, store, era5_info, time_chk, lon_c
             logger.error(f"Standard output:\n{e.stdout}")
     try:
         cmd = [
-            "ncrename",
+            nco_bin("ncrename"),
             "-O",
             "-v",
             f'{era5_info["short_name"]},{era5_info["cmip_name"]}',
@@ -597,7 +605,7 @@ def convert_era5_to_cmip(tmp_outfile, outfile, store, era5_info, time_chk, lon_c
             logger.info(f"Try with using t2m instead 2t.")
             try:
                 cmd = [
-                    "ncrename",
+                    nco_bin("ncrename"),
                     "-O",
                     "-v",
                     f't2m,{era5_info["cmip_name"]}',
@@ -620,7 +628,7 @@ def convert_era5_to_cmip(tmp_outfile, outfile, store, era5_info, time_chk, lon_c
     # append standard_name and long_name attributes to variable
     try:
         cmd = [
-            "ncatted",
+            nco_bin("ncatted"),
             "-O",
             "-a", f"standard_name,{era5_info['cmip_name']},o,c,{standard_name}",
             "-a", f"long_name,{era5_info['cmip_name']},o,c,{long_name}",
@@ -667,7 +675,7 @@ def convert_era5_to_cmip_plev(
 
     try:
         cmd = [
-            "ncks",
+            nco_bin("ncks"),
             "-O", "-4", "-D", "4",
             "--cnk_plc=g3d",
             f"--cnk_dmn=time,1",
@@ -685,7 +693,7 @@ def convert_era5_to_cmip_plev(
 
     try:
         cmd = [
-            "ncrename",
+            nco_bin("ncrename"),
             "-O",
             "-v", f'{era5_info["short_name"]},{era5_info["cmip_name"]}',
             f"{tmpfile}_chunked.nc",
@@ -708,7 +716,7 @@ def convert_era5_to_cmip_plev(
     # append standard_name and long_name attributes to variable
     try:
         cmd = [
-            "ncatted",
+            nco_bin("ncatted"),
             "-O",
             "-a", f"standard_name,{era5_info['cmip_name']},o,c,{standard_name}",
             "-a", f"long_name,{era5_info['cmip_name']},o,c,{long_name}",
