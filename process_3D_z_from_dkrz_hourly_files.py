@@ -27,6 +27,7 @@ def nco_bin(name: str) -> str:
         raise FileNotFoundError(f"Expected NCO binary not found in env: {path}")
     return path
 
+
 cdo_path = os.path.join(BIN_DIR, "cdo")
 cdo = Cdo(cdo=cdo_path)
 
@@ -116,7 +117,8 @@ def convert_z(tmp_outfile, workdir, era5_info, year, month, day_str):
 
 def main():
     logger.info("Starting main function.")
-    logger.info(f"CDO version: {cdo.version()}")
+    logger.info(f"CDO version: {cdo.version()} ({cdo_path})")
+    logger.info(f"NCO version: {get_nco_version()} ({BIN_DIR})")
 
     # -------------------------------------------------
     # Parse command line input

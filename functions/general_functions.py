@@ -46,6 +46,18 @@ def convert_month_list(config_month_list):
     return month_list
 
 
+def get_nco_version(bin_dir: str | None = None) -> str:
+    if bin_dir is None:
+        bin_dir = os.path.dirname(sys.executable)
+    ncks_path = os.path.join(bin_dir, "ncks")
+    out = subprocess.check_output(
+        [ncks_path, "--version"],
+        stderr=subprocess.STDOUT,  # captures version text whether printed to stdout or stderr
+        text=True,
+    )
+    return out.splitlines()[0].strip()
+
+
 def download_data_dkrz(freq, era5_info, origin, iac_path, year, months, all_months, family, level):
     """
     Download data from DKRZ
@@ -676,7 +688,7 @@ def convert_era5_to_cmip_plev(
     try:
         cmd = [
             nco_bin("ncks"),
-            "-O", "-4", "-D", "4",
+            "-O", "-4", "-D", "4", "-L", "4",
             "--cnk_plc=g3d",
             f"--cnk_dmn=time,1",
             f"--cnk_dmn=level,{plev}",

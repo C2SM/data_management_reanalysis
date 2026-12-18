@@ -89,6 +89,10 @@ def calc_minmax(infile, minmax_file, dayagg, year, month, day_str):
 
 
 def main():
+    logger.info("Starting main function.")
+    logger.info(f"CDO version: {cdo.version()} ({cdo_path})")
+    logger.info(f"NCO version: {get_nco_version()} ({BIN_DIR})")
+
     # -------------------------------------------------
     # Parse command line input
     # -------------------------------------------------

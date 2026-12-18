@@ -97,6 +97,10 @@ def convert_era5_to_cds(tmp_outfile_in, store, proc_archive, era5_info, dataname
     return outfile
 
 def main():
+    logger.info("Starting main function.")
+    logger.info(f"CDO version: {cdo.version()} ({cdo_path})")
+    logger.info(f"NCO version: {get_nco_version()} ({BIN_DIR})")
+
     # -------------------------------------------------
     # Parse command line input
     # -------------------------------------------------

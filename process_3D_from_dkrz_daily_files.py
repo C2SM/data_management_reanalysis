@@ -18,10 +18,12 @@ from functions.file_util import parse_args, read_era5_info
 from functions.read_config import read_yaml_config
 from functions.general_functions import *
 
-cdo_path = os.path.join(os.path.dirname(sys.executable), "cdo")
+BIN_DIR = os.path.dirname(sys.executable)
+
+cdo_path = os.path.join(BIN_DIR, "cdo")
 cdo = Cdo(cdo=cdo_path)
 
-ncatted_path = os.path.join(os.path.dirname(sys.executable), "ncatted")
+ncatted_path = os.path.join(BIN_DIR, "ncatted")
 
 def convert_cc(cc_outfile, workdir, era5_info, year, month):
     try:
@@ -77,6 +79,10 @@ def convert_q(q_outfile, workdir, era5_info, year, month):
 
 
 def main():
+    logger.info("Starting main function.")
+    logger.info(f"CDO version: {cdo.version()} ({cdo_path})")
+    logger.info(f"NCO version: {get_nco_version()} ({BIN_DIR})")
+
     # -------------------------------------------------
     # Parse command line input
     # -------------------------------------------------

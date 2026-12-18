@@ -399,6 +399,10 @@ def process_daily_stats(work_path, var, proc_archive, cerra_info, months,
 
 
 def main():
+    logger.info("Starting main function.")
+    logger.info(f"CDO version: {cdo.version()} ({cdo_path})")
+    logger.info(f"NCO version: {get_nco_version()} ({BIN_DIR})")
+
     # -------------------------------------------------
     # Parse command line input
     # -------------------------------------------------

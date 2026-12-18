@@ -24,12 +24,6 @@ export NCOpath="/usr/local/Miniconda3-envs/envs/2026/envs/iacpy3_2026/bin"
 
 echo "Logfile: logfiles/${logfile}"
 
-which python
-which cdo
-cdo --version | head -n 1
-which ncks
-ncks --version | head -n 1
-
 cd /home/rlorenz/scripts/data_management_reanalysis
 
 # check if git repository is clean, i.e. no uncommitted changes, to avoid that changes are overwritten by the update process
